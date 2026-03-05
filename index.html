@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HW: Structure from Motion (SfM)</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; margin: 24px; line-height: 1.45; }
+    code, pre { background: #f6f8fa; border-radius: 6px; }
+    pre { padding: 12px; overflow-x: auto; }
+    code { padding: 2px 6px; }
+    h1,h2,h3 { margin-top: 28px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .imgbox { border: 1px solid #e5e7eb; border-radius: 10px; padding: 10px; background: #fff; }
+    img { max-width: 100%; height: auto; border-radius: 8px; }
+    .kv { display: grid; grid-template-columns: 260px 1fr; gap: 8px 14px; }
+    .kv div { padding: 6px 0; border-bottom: 1px dashed #e5e7eb; }
+    .small { color: #6b7280; font-size: 0.95rem; }
+    .warn { background: #fff7ed; border: 1px solid #fed7aa; padding: 10px 12px; border-radius: 10px; }
+  </style>
+</head>
+<body>
+
+<script>
+  const RUN_DIR = "outputs/image1_image2_pose_estimation_SIFT_maxfeat=500_0.75_NNDR_thresh_1_2026-03-04_22-14-40";
+  function setSrc(id, filename) {
+    document.getElementById(id).src = `${RUN_DIR}/${filename}`;
+  }
+</script>
+
+<h1>Structure from Motion (SfM) Report</h1>
+<p class="small">
+</p>
+
+<h2>Reported Parameters</h2>
+
+<div class="warn">
+  <b>Note:</b> Replace the placeholder values below with the exact numbers from your run (printed by <code>main.py</code> / your logs).
+</div>
+
+<div class="kv">
+  <div><b>Random seed</b></div>
+  <div><code>42</code></div>
+
+  <div><b>Camera intrinsics K</b></div>
+  <div>
+<pre><code>[
+  [887.486,   0.000, 640.000],
+  [  0.000, 887.486, 480.000],
+  [  0.000,   0.000,   1.000]
+]</code></pre>
+  </div>
+
+  <div><b>SIFT parameters</b></div>
+  <div>
+    <code>max_features=500</code>,
+    <code>edge_discard=20</code>
+  </div>
+
+  <div><b># SIFT points detected</b></div>
+  <div>
+    Image1: <code>____</code> &nbsp;&nbsp; Image2: <code>____</code>
+  </div>
+
+  <div><b>NNDR threshold</b></div>
+  <div><code>0.75</code></div>
+
+  <div><b>RANSAC iterations (T)</b></div>
+  <div><code>2000</code></div>
+
+  <div><b>RANSAC ε (Sampson d² threshold)</b></div>
+  <div><code>1e-3</code></div>
+
+  <div><b>Final # inliers after RANSAC</b></div>
+  <div><code>____</code></div>
+
+  <div><b>Other modified params</b></div>
+  <div><code>None</code> (or list them)</div>
+</div>
+
+<h2>Visualizations</h2>
+
+<h3>Step 0: Original Images</h3>
+<div class="imgbox">
+  <img id="step0_original" alt="Original images">
+</div>
+<script>setSrc("step0_original", "step0_original_images.png");</script>
+
+<h3>Step 2: SIFT Features</h3>
+<div class="imgbox">
+  <img id="step2_sift" alt="SIFT keypoints">
+</div>
+<script>setSrc("step2_sift", "step2_sift_keypoints.png");</script>
+
+<h3>Step 3: NNDR Histogram (threshold overlay)</h3>
+<div class="imgbox">
+  <img id="step3_hist" alt="NNDR histogram">
+  <p class="small">Histogram of NNDR values; vertical line indicates chosen threshold.</p>
+</div>
+<script>setSrc("step3_hist", "step3_feature_matching_nndr_histogram.png");</script>
+
+<h3>Step 3: Top 5 Matches by NNDR</h3>
+<div class="imgbox">
+  <img id="step3_top5" alt="Top 5 NNDR matches">
+</div>
+<script>setSrc("step3_top5", "step3_feature_matching_top5_nndr.png");</script>
+
+<h3>Step 3: Correspondences Before RANSAC</h3>
+<div class="imgbox">
+  <img id="step3_before" alt="Correspondences before RANSAC">
+</div>
+<script>setSrc("step3_before", "step3_correspondences_before_ransac.png");</script>
+
+<h3>Step 4: Correspondences After RANSAC (inliers only)</h3>
+<div class="imgbox">
+  <img id="step4_after" alt="Correspondences after RANSAC">
+</div>
+<script>setSrc("step4_after", "step4_correspondences_after_ransac.png");</script>
+
+<h3>Step 4: Epipolar Lines (sanity check)</h3>
+<div class="imgbox">
+  <img id="step4_epipolar" alt="Epipolar lines">
+  <p class="small">Each point should lie close to its corresponding epipolar line of the same color.</p>
+</div>
+<script>setSrc("step4_epipolar", "step4_epipolar_lines.png");</script>
+
+<h3>Step 5: Pipeline Outputs (given by starter)</h3>
+
+<div class="grid2">
+  <div class="imgbox">
+    <div><b>3D Reconstruction</b></div>
+    <img id="step5_3d" alt="3D reconstruction">
+  </div>
+  <div class="imgbox">
+    <div><b>Camera Poses</b></div>
+    <img id="step5_cams" alt="Camera poses">
+  </div>
+</div>
+<script>
+  setSrc("step5_3d", "step5_3d_reconstruction.png");
+  setSrc("step5_cams", "step5_camera_poses.png");
+</script>
+
+<div class="grid2">
+  <div class="imgbox">
+    <div><b>Pipeline Grid</b></div>
+    <img id="step5_grid" alt="Pipeline grid">
+  </div>
+  <div class="imgbox">
+    <div><b>Pose Summary</b></div>
+    <img id="step5_summary" alt="Pose summary">
+  </div>
+</div>
+<script>
+  setSrc("step5_grid", "step5_pipeline_grid.png");
+  setSrc("step5_summary", "step5_pose_summary.png");
+</script>
+
+
+</body>
+</html>
